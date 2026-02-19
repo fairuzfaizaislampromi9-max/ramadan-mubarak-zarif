@@ -1,0 +1,387 @@
+/* Cute Aesthetic Ramadan Pinterest Night Theme */
+:root {
+    /* Palette: Light beige, Aesthetic Blue, Soft Gold, Soft Lavender */
+    --bg-gradient-start: #89CFF0;
+    /* Aesthetic Baby Blue */
+    --bg-gradient-end: #E6E6FA;
+    /* Soft Lavender */
+
+    --card-bg: rgba(255, 255, 255, 0.65);
+    /* More opaque, milky glass */
+    --card-border: rgba(255, 255, 255, 0.8);
+
+    --text-primary: #5A4E6C;
+    /* Soft dark purple/grey for text */
+    --text-secondary: #7F7F9D;
+
+    --gold-soft: #F4C430;
+    --beigey: #FAF9F6;
+    --pink-glow: #FFB7C5;
+    /* Pastel Pink */
+
+    --font-heading: 'Fredoka One', cursive;
+    /* Cute, rounded */
+    --font-sub: 'Pacifico', cursive;
+    --font-body: 'Quicksand', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    min-height: 100vh;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+/* Canvas for Stars */
+#stars-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    /* Slimmer container for mobile aesthetic */
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    /* Medium cute size */
+    color: #FFF;
+    text-shadow: 2px 2px 0px var(--pink-glow), 0 0 15px var(--pink-glow);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #FFF;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: inline-block;
+    backdrop-filter: blur(2px);
+}
+
+/* Visuals Grid */
+.visuals-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.visual-card {
+    width: 130px;
+    height: 130px;
+    background: var(--card-bg);
+    border-radius: 25px;
+    /* Super rounded */
+    border: 3px solid #FFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(137, 207, 240, 0.3);
+    /* Blueish shadow */
+    transition: transform 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.visual-card:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.gif-slot {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.placeholder-icon {
+    font-size: 2rem;
+    margin-bottom: 0.2rem;
+}
+
+.icon-wrapper {
+    width: 90px;
+    height: 90px;
+}
+
+/* Floating Animations */
+.floating-slow {
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-medium {
+    animation: float 5s ease-in-out infinite reverse;
+}
+
+.floating-fast {
+    animation: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Message Card (Glassmorphism) */
+.glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 30px;
+    border: 2px solid #FFF;
+    padding: 2rem;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+}
+
+.message-section h2 {
+    font-family: var(--font-sub);
+    font-size: 2rem;
+    color: var(--gold-soft);
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 0 #FFF;
+}
+
+.message-text {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.signature {
+    font-family: var(--font-heading);
+    color: var(--pink-glow);
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.feature-card {
+    background: #FFF;
+    padding: 1.5rem;
+    border-radius: 25px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+    border: 2px solid var(--pink-glow);
+    text-align: center;
+}
+
+.feature-card h3 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+/* Countdown */
+.timer-display {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--gold-soft);
+    background: var(--beigey);
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+/* Food Chart */
+.food-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: left;
+}
+
+.food-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--beigey);
+    padding: 0.8rem;
+    border-radius: 15px;
+}
+
+.food-icon {
+    font-size: 1.5rem;
+    background: #FFF;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.food-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.food-info strong {
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+}
+
+.food-info span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Dua Section */
+.dua-section {
+    width: 100%;
+    text-align: center;
+}
+
+.cute-button {
+    background: var(--pink-glow);
+    color: #FFF;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy transition */
+    box-shadow: 0 5px 0 #FF9EB3;
+    /* 3D effect border */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cute-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #FF9EB3;
+}
+
+.cute-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #FF9EB3;
+}
+
+.dua-card {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: #FFF;
+    border-radius: 20px;
+    border: 2px dashed var(--gold-soft);
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+}
+
+.dua-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hidden {
+    display: none;
+}
+
+/* SVG Animations */
+.steam {
+    animation: rise 2s infinite linear;
+    opacity: 0;
+}
+
+.steam-1 {
+    animation-delay: 0s;
+}
+
+.steam-2 {
+    animation-delay: 0.5s;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .container {
+        max-width: 800px;
+    }
+}

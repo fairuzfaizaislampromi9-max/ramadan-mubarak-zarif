@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan Mubarak, Zarif</title>
+    <!-- Cute Fonts: Fredoka One (Headings), Quicksand (Body), Pacifico (Accents) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Pacifico&family=Quicksand:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Falling Stars/Lanterns Animation Container -->
+    <canvas id="stars-canvas"></canvas>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <h1 class="glow-text">Ramadan Mubarak to My dear Zarif</h1>
+            <p class="subtitle">May this holy month be full of blessings & cute moments! ✨</p>
+        </header>
+
+        <!-- Visuals Grid (Slots for GIFs) -->
+        <div class="visuals-grid">
+            <!-- Slot 1: Cute Sending Love Icon -->
+            <div class="visual-card floating-slow">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 100 100" class="cute-icon love-icon">
+                        <!-- Envelope Body -->
+                        <rect x="20" y="35" width="60" height="40" rx="5" fill="#E6E6FA" stroke="#5A4E6C"
+                            stroke-width="2" />
+                        <!-- Envelope Flap -->
+                        <path d="M20 35 L 50 60 L 80 35" fill="#D8BFD8" stroke="#5A4E6C" stroke-width="2"
+                            stroke-linejoin="round" />
+                        <!-- Heart Popping Out -->
+                        <path d="M50 25 Q 65 10 80 25 T 50 50 Q 35 35 20 25 T 50 25" fill="#FFB7C5" stroke="#5A4E6C"
+                            stroke-width="2" class="heart-pop">
+                            <animate attributeName="transform" type="translate" from="0 0" to="0 -5" dur="1s"
+                                repeatCount="indefinite" additive="sum" />
+                            <animate attributeName="opacity" values="0.8;1;0.8" dur="1s" repeatCount="indefinite" />
+                        </path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Slot 2: Swinging Moon -->
+            <div class="visual-card floating-medium">
+                <div class="icon-wrapper">
+                    <!-- SVG Cute Moon (can be replaced with GIF) -->
+                    <svg viewBox="0 0 100 100" class="cute-icon moon-icon">
+                        <path d="M70 20 A 40 40 0 1 0 70 80 A 30 30 0 1 1 70 20" fill="#FFE5B4" opacity="1" />
+                        <circle cx="45" cy="45" r="4" fill="#5A4E6C" /> <!-- Eye -->
+                        <path d="M42 55 Q 47 62 52 55" stroke="#5A4E6C" stroke-width="3" fill="none"
+                            stroke-linecap="round" /> <!-- Smile -->
+                        <circle cx="35" cy="52" r="3" fill="#FFB7C5" opacity="0.6" /> <!-- Blush -->
+                        <circle cx="60" cy="52" r="3" fill="#FFB7C5" opacity="0.6" /> <!-- Blush -->
+                        <!-- Sleeping Cap -->
+                        <path d="M25 15 Q 50 5 70 20 L 60 30 Q 40 20 25 25 Z" fill="#E6E6FA" />
+                        <circle cx="20" cy="25" r="6" fill="#FFF" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Slot 3: Steaming Chai -->
+            <div class="visual-card floating-fast">
+                <div class="icon-wrapper">
+                    <!-- SVG Steaming Chai (can be replaced with GIF) -->
+                    <svg viewBox="0 0 100 100" class="cute-icon chai-icon">
+                        <path d="M25 40 L 25 70 Q 25 85 50 85 Q 75 85 75 70 L 75 40 Z" fill="#E0C097" stroke="#8B4513"
+                            stroke-width="3" />
+                        <path d="M75 50 Q 90 50 90 65 Q 90 75 75 75" fill="none" stroke="#8B4513" stroke-width="4"
+                            stroke-linecap="round" />
+                        <circle cx="40" cy="55" r="3" fill="#5A4E6C" />
+                        <circle cx="60" cy="55" r="3" fill="#5A4E6C" />
+                        <path d="M48 60 Q 50 63 52 60" stroke="#5A4E6C" stroke-width="2" fill="none" />
+                        <!-- Steam hearts -->
+                        <path d="M35 25 Q 35 15 40 10" stroke="#FFB7C5" stroke-width="3" stroke-linecap="round"
+                            class="steam steam-1" />
+                        <path d="M50 25 Q 50 10 55 5" stroke="#FFB7C5" stroke-width="3" stroke-linecap="round"
+                            class="steam steam-2" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Card -->
+        <div class="glass-card message-section">
+            <h2>Let's Start Together</h2>
+            <p class="message-text">
+                "Another Ramadan with you is the biggest blessing. Let's make this month about peace, prayers, and cute
+                late-night suhoors.
+                I promise to wake you up gently (mostly)! Love you, Zarif."
+            </p>
+            <p class="signature">With love, Faiza</p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <!-- Countdown -->
+            <div class="feature-card countdown-container">
+                <h3>Iftar Countdown</h3>
+                <div id="timer" class="timer-display">Loading...</div>
+                <p id="iftar-time-label">Next Iftar at 6:00 PM</p>
+            </div>
+
+            <!-- Healthy Food Chart -->
+            <div class="feature-card food-chart-container">
+                <h3>🥗 Healthy Eats</h3>
+                <div class="food-list">
+                    <div class="food-item">
+                        <span class="food-icon">🥬</span>
+                        <div class="food-info">
+                            <strong>Suhoor</strong>
+                            <span>Oats, Dates, Yogurt & Water</span>
+                        </div>
+                    </div>
+                    <div class="food-item">
+                        <span class="food-icon">🍉</span>
+                        <div class="food-info">
+                            <strong>Iftar</strong>
+                            <span>Watermelon, Dates, Grilled Chicken</span>
+                        </div>
+                    </div>
+                    <div class="food-item">
+                        <span class="food-icon">🥜</span>
+                        <div class="food-info">
+                            <strong>Snack</strong>
+                            <span>Mixed Nuts & Herbal Tea</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dua Button Area -->
+        <div class="dua-section">
+            <button id="dua-btn" class="cute-button">
+                <span class="icon">🤲</span> Click for a Special Dua
+            </button>
+            <div id="dua-display" class="dua-card hidden">
+                <p id="dua-text"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
